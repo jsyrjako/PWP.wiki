@@ -60,7 +60,9 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+ Oulu is famously a cycling city where people commute year-round by bike, but the city is also windy and in the winter rather snowy. This is why people often seek information about the weather and biking conditions in a specific location. The Weather and Biking Data API is designed to provide users with comprehensive and real-time information about weather forecasts and biking-related data in their routes. 
+
+This API could exist as part of a smart city system or a mobile application where it is responsible for offering weather and biking data that can be included in other components of the system. The system can also be a part of a smart home system in which the API can be used to provide information about the weather and biking conditions for the user's commuting trip to work and home.
 
 ---
 
@@ -89,7 +91,32 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+API permits users to get weather and traffic data. The API allows users to get weather data for a specific location and traffic data for a specific route. User has ability to add specific locations to their favorites. Users can post comments about the weather and traffic conditions in a specific location or route. A user has a profile, basic information, activity information (comments posted by the user), favorite locations. 
+
+GET:
+
+    get a favourite: return list of favourite locations
+    get weather data: return weather data for a specific location
+    get traffic data: return traffic data for a specific route
+    
+POST:
+
+    create favourite: add a favourite location to user's "profile"
+    create comment: add a comment about the weather and traffic conditions in a specific location or route
+    
+PATCH/PUT:
+    
+    edit favourite: edit a favourite location in user's "profile"
+    edit comment: edit a comment about the weather and traffic conditions in a specific location or route
+    
+DELETE:
+
+    delete favourite: delete a favourite location from user's "profile"
+    delete comment: delete a comment about the weather and traffic conditions in a specific location or route
+
+Relations:
+
+![API](./pictures/relations.png)
 
 ---
 
@@ -107,7 +134,9 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+One example of a client could be a mobile application that integrates with the API to retrieve real-time weather forecasts and road conditions. When the user selects a location, the app makes a request to the API, specifying the selected location to get interesting data from that location, to help users choose suitable biking routes.
+
+One example of a service could be a Weather-Triggered Biking Event Notification Service that sends event notifications based on real-time weather conditions. The service queries the API periodically to retrieve the current weather information for a specific location and also checks for upcoming biking events. Based on the weather data, the service determines if the weather conditions align with the preferences set by the user for a specific event, and triggers notifications based on that.
 
 
 
@@ -128,8 +157,17 @@ The purpose of this task is to get more familiar with what an API is. This will 
 ---
 
 
+[Finnish Meteorological Institute's Open Data](http://opendata.fmi.fi/wfs?service=WFS&request=getCapabilities&) WFS (non-RESTful RPC) API, api allows for specific, predefined operations.
+This API provides weather data for a specific location. The API is used by the Finnish Meteorological Institute's website to provide weather data for a specific location. The API is also used by the Finnish Meteorological Institute's mobile application to provide weather data for a specific location. The API is used by 'saaasema.com' website for weather forecasts.
 
-:pencil2: *Write your text here*
+
+[Slip Hazard Warning API](https://liukastumisvaroitus-api.beze.io/api/v1/) REST API
+This API provides information about the slipperiness of a City. The API is used by Oulu City to provide information about the slipperiness for users. The API is used by 'liukastumisvaroitus.fi' website for slipperiness information.
+
+
+[Oulu City Open Data](https://data.ouka.fi/fi/) GraphQL/REST API
+This API provides information on where snow has been ploughed in the Oulu area. There is also information about the number of cyclists, walkers and traffic. The API is used by city of Oulu to provide information about snow ploughing, traffic flow, public transport etc. The API is by 'osl.fi' to provide information about bus stops, bus routes, bus timetables, bus locations etc. The API is also used by [Oulu City Maps](https://kartta.ouka.fi/ims) to provide information about the city of Oulu.
+
 
 ---
 
@@ -137,8 +175,8 @@ The purpose of this task is to get more familiar with what an API is. This will 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Documentation|Joona Syrjäkoski|4h| 
+|Documentation, API exploring, telling good jokes|Janne Yrjänäinen|4h| 
+|Documentation and diagram creation|Joonas Ojanen|4h|
+|Documentation|Lasse Rapo|4h| 
 |||| 
