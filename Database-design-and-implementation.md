@@ -81,13 +81,13 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 Database consist of 6 different models that are used to store users, linking them to favourite locations which hold data about weather and traffic. Database also stores comments made by users about weather and traffic.
 
-Model 1: Users moderl represent user where user data is stored, login credentials, favourites etc.
+Model 1: Users model represent user where user data is stored, login credentials, favourites etc.
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-|userId|Int|Positive|User ID|Unique, Not null|Primary key|
+|id|Int|Positive|id|Unique, Not null|Primary key|
 |name|String(64)|Alphanumeric|Username|Not null||
-|password|String(256)||Hashed version of the password|Not null||
+|password|String(256)|Alphanumeric|Hashed version of the password|Not null||
 |||||||
 
 Model 2: Favourites model represents a list of users favourite locations.
@@ -96,7 +96,7 @@ Model 2: Favourites model represents a list of users favourite locations.
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |id|Int|Positive|Favourite ID|Unique, Not null|Primary key|
 |title|String(64)|Alphanumeric|Username|Not null||
-|description|string(256)|Alphanumeric|Description of the favourite location|||
+|description|string(256)|Alphanumeric|Description of the favourite location|Nullable|||
 |userId|Int|Positive|Relation to User|Not null|Foreign Key|
 |locationId|Int|Positive|Relation to Location|Not null|Foreign Key|
 |||||||
@@ -105,7 +105,7 @@ Model 3: Comments model represents comment made by user about route or etc.
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-|commentId|Int|Positive|Comment ID|Unique, Not null|Primary key|
+|id|Int|Positive|id|Unique, Not null|Primary key|
 |userId|Int|Positive|Relation to User|Not null|Foreign Key|
 |title|String(64)|Alphanumeric|Comments title|Not null||
 |information|String(256)|Alphanumeric|Comment|Not null||
@@ -126,30 +126,31 @@ Model 5: WeatherData model represents weather data of specific location.
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |id|Int|Positive||Unique, not null|Primary key|
-|rain|Float|Positive|Precipitation amount (mm)|||
-|humidity|Int|Positive|Relative humidity (%)||| 
-|windSpeed|Float|Positive|Avg wind speed during the previous 10 min (m/s)||| 
-|windDirection|Int|Positive|In degrees. 0/360 means that the wind is blowing from the north towards the south||| 
-|temperature|Float||Air temperature in celsius||| 
-|temperatureFeel|int||Feels like air temperature in celsius||| 
-|cloudCover|String(32)|Alphanumeric|Clear to cloudy (1-8)||| 
-|weatherDescription|String(32)|Alphanumeric||Not null|| 
-|LocationId|Int|Positive|Relation to Location|Not null|Foreign Key| 
+|rain|Float|Positive|Precipitation amount (mm)|Nullable||
+|humidity|Int|Positive|Relative humidity (%)|Nullable|| 
+|windSpeed|Float|Positive|Avg wind speed during the previous 10 min (m/s)|Nullable|| 
+|windDirection|Int|Positive|In degrees. 0/360 means that the wind is blowing from the north towards the south|Nullable|| 
+|temperature|Float|Positive/Negative|Air temperature in celsius|Nullable|| 
+|temperatureFeel|int|Positive/Negative|Feels like air temperature in celsius||| 
+|cloudCover|String(32)|Alphanumeric|Clear to cloudy (1-8)|Nullable|| 
+|weatherDescription|String(32)|Alphanumeric|Information about any significant weather|Not null|| 
+|locationId|Int|Positive|Relation to Location|Not null|Foreign Key| 
 
-Model 6: TrafficData model represenst traffic data of specific location.
+Model 6: TrafficData model represents traffic data of specific location.
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-|Id|Int|Positive||Unique, not null|Primary key|
+|id|Int|Positive||Unique, not null|Primary key|
 |name|String(64)|Alphanumeric||Not null||
-|count|Int|Positive| vehicles/h |||
-|speed|Int|Positive| average speed km/h |||
-|flowLevel|Int|Positive|Flow level (1-5)|||
-|routeEndPoint|||||| 
-|routeStartPoint||||||
+|count|Int|Positive|vehicles/h|Nullable|||
+|speed|Int|Positive|average speed km/h|Nullable|||
+|flowLevel|Int|Positive|Flow level (1-4)|Nullable|||
+|latitude|Float||Latitude of the location|Not null||
+|longitude|Float||Longitude of the location|Not null||
+|locationId|Int|Positive|Relation to Location|Not null|Foreign Key| 
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
-![API](./pictures/relations.png)
+![API](./pictures/PWP_DB_Diagram.png)
 
 ---
 
