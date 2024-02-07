@@ -77,8 +77,6 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
-
 Database consist of 6 different models that are used to store users, linking them to favourite locations which hold data about weather and traffic. Database also stores comments made by users about weather and traffic.
 
 Model 1: Users model represent user where user data is stored, login credentials, favourites etc.
@@ -88,7 +86,6 @@ Model 1: Users model represent user where user data is stored, login credentials
 |id|Int|Positive|id|Unique, Not null|Primary key|
 |name|String(64)|Alphanumeric|Username|Not null||
 |password|String(256)|Alphanumeric|Hashed version of the password|Not null||
-|||||||
 
 Model 2: Favourites model represents a list of users favourite locations.
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
@@ -99,7 +96,6 @@ Model 2: Favourites model represents a list of users favourite locations.
 |description|string(256)|Alphanumeric|Description of the favourite location|Nullable|||
 |userId|Int|Positive|Relation to User|Not null|Foreign Key|
 |locationId|Int|Positive|Relation to Location|Not null|Foreign Key|
-|||||||
 
 Model 3: Comments model represents comment made by user about route or etc.
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
@@ -119,7 +115,6 @@ Model 4: Location model represenst location, where the data about location is st
 |name|String(64)|Alphanumeric||Not null|| 
 |latitude|Float||Latitude of the location|Not null||
 |longitude|Float||Longitude of the location|Not null||
-
 
 Model 5: WeatherData model represents weather data of specific location.
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
@@ -149,7 +144,7 @@ Model 6: TrafficData model represents traffic data of specific location.
 |longitude|Float||Longitude of the location|Not null||
 |locationId|Int|Positive|Relation to Location|Not null|Foreign Key| 
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+
 ![API](./pictures/PWP_DB_Diagram.png)
 
 ---
@@ -191,8 +186,8 @@ Model 6: TrafficData model represents traffic data of specific location.
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Documentation|Joona Syrjäkoski|h| 
-|Documentation|Janne Yrjänäinen|h| 
-|Documentation|Joonas Ojanen|h|
-|Documentation|Lasse Rapo|h| 
+|Database design and implementation, Documentation|Joona Syrjäkoski|14h| 
+|Database modeling + implementation, Documentation |Janne Yrjänäinen|14h| 
+|Database design + implementation, Documentation|Joonas Ojanen|13h|
+|Database modeling and implementation, Documentation|Lasse Rapo|14h| 
  
