@@ -186,8 +186,8 @@ Model 6: TrafficData model represents traffic data of specific location.
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|Database design and implementation, Documentation|Joona Syrjäkoski|14h| 
-|Database modeling + implementation, Documentation |Janne Yrjänäinen|14h| 
-|Database design + implementation, Documentation|Joonas Ojanen|13h|
-|Database modeling and implementation, Documentation|Lasse Rapo|14h| 
+|Database design and implementation, Documentation|Joona Syrjäkoski|15h| 
+|Database modeling + implementation, Documentation |Janne Yrjänäinen|15h| 
+|Database design + implementation, Documentation|Joonas Ojanen|15h|
+|Database modeling and implementation, Documentation|Lasse Rapo|15h| 
  
