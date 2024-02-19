@@ -84,16 +84,16 @@ Model 1: Users model represent user where user data is stored, login credentials
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |id|Int|Positive|id|Unique, Not null|Primary key|
-|name|String(64)|Alphanumeric|Username|Not null||
-|password|String(256)|Alphanumeric|Hashed version of the password|Not null||
+|name|Text|Alphanumeric|Username|Not null||
+|password|Text|Alphanumeric|Hashed version of the password|Not null||
 
 Model 2: Favourites model represents a list of users favourite locations.
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |id|Int|Positive|Favourite ID|Unique, Not null|Primary key|
-|title|String(64)|Alphanumeric|Username|Not null||
-|description|string(256)|Alphanumeric|Description of the favourite location|Nullable|||
+|title|Text|Alphanumeric|Username|Not null||
+|description|Text|Alphanumeric|Description of the favourite location|Nullable|||
 |userId|Int|Positive|Relation to User|Not null|Foreign Key|
 |locationId|Int|Positive|Relation to Location|Not null|Foreign Key|
 
@@ -103,16 +103,17 @@ Model 3: Comments model represents comment made by user about route or etc.
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |id|Int|Positive|id|Unique, Not null|Primary key|
 |userId|Int|Positive|Relation to User|Not null|Foreign Key|
-|title|String(64)|Alphanumeric|Comments title|Not null||
-|information|String(256)|Alphanumeric|Comment|Not null||
-|time|String(32)||20240129T065124Z (ISO 8601)|Not null||
+|title|Text|Alphanumeric|Comments title|Not null||
+|information|Text|Alphanumeric|Comment|Not null||
+|time|Text||20240129T065124Z (ISO 8601)|Not null||
+|locationId|Int|Positive|Relation to Location|Not null|Foreign Key|
 
 Model 4: Location model represenst location, where the data about location is stored.
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |id|Int|Positive||Unique, Not null|Primary key|
-|name|String(64)|Alphanumeric||Not null|| 
+|name|Text|Alphanumeric||Not null|| 
 |latitude|Float||Latitude of the location|Not null||
 |longitude|Float||Longitude of the location|Not null||
 
@@ -127,8 +128,8 @@ Model 5: WeatherData model represents weather data of specific location.
 |windDirection|Int|Positive|In degrees. 0/360 means that the wind is blowing from the north towards the south|Nullable|| 
 |temperature|Float|Positive/Negative|Air temperature in celsius|Nullable|| 
 |temperatureFeel|int|Positive/Negative|Feels like air temperature in celsius||| 
-|cloudCover|String(32)|Alphanumeric|Clear to cloudy (1-8)|Nullable|| 
-|weatherDescription|String(32)|Alphanumeric|Information about any significant weather|Not null|| 
+|cloudCover|Text|Alphanumeric|Clear to cloudy (1-8)|Nullable|| 
+|weatherDescription|Text|Alphanumeric|Information about any significant weather|Not null|| 
 |locationId|Int|Positive|Relation to Location|Not null|Foreign Key| 
 
 Model 6: TrafficData model represents traffic data of specific location.
@@ -136,7 +137,7 @@ Model 6: TrafficData model represents traffic data of specific location.
 |:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
 |Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
 |id|Int|Positive||Unique, not null|Primary key|
-|name|String(64)|Alphanumeric||Not null||
+|name|Text|Alphanumeric||Not null||
 |count|Int|Positive|vehicles/h|Nullable|||
 |speed|Int|Positive|average speed km/h|Nullable|||
 |flowLevel|Int|Positive|Flow level (1-4)|Nullable|||
