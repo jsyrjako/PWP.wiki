@@ -44,7 +44,7 @@ You can get a maximum of 21 points after completing this section. More detailed 
 </summary>
 
 <bloquote>
-A list of all resourcess. Each resource should include its URL, a short description and supported methods. You should mark also which is the name of the class implementing the resource (if you have implemented such resource) Consider that you do not need to implement every resource you initially planned. &nbsp; The minimum requirements are summarized in the <a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum requirements section</a> from the Project work assignment. 
+A list of all resourcess. Each resource should include its URL, a short description and supported methods. You should mark also which is the name of the class implementing the resource (if you have implemented such resource) Consider that you do not need to implement every resource you initially planned. &nbsp; The minimum requirements are summarized in the <a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum requirements section</a> from the Project work assignment.
 
 </bloquote>
 
@@ -56,8 +56,16 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
+|Location collection   |"/locations"  |                      |GET                   |NO          |
+|Location item         |"/location/<location:location>/"|Get a location|GET                   |YES          |
+|Location comment      |"/location/<location:location>/comments/"|Add a comment to a location|PUT                   |YES          |
+|Favourite collection  |"/user/<user:user>/favourites/"|List user's all favourite locations / Create a new favourite location|GET, POST                |YES          |
+|Favourite item        |"/user/<user:user>/favourite/<favourite:favourite>/"|Get user's certain favourite location / Update user's favourite location|GET, PUT, DELETE          |YES          |
+|Traffic collection    |              |                      |GET          |NO          |
+|Traffic item          |              |                      |GET          |NO          |
+|Traffic location      |              |                      |PUT          |NO          |
+|Weather collection    |              |                      |GET          |NO          |
+|Weather item          |              |                      |GET          |NO          |
 
 ---
 
@@ -86,7 +94,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 </ol>
 <em>Do not forget to include in the <a href="doc/README.md">README.md</a> file which is the path to access to your application remotely.</em>
 
-<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). 
+<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail).
 &nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources. Always provide a link to the original source. This includes links to the course material.</strong>
 </bloquote>
 
@@ -180,7 +188,60 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+The converters serve two main purposes: mapping between user-friendly representations and database objects, and handling data retrieval and validation.
+
+Here's a breakdown of what each converter does:
+
+1. UserConverter:
+
+    to_python(self, user):
+    - Retrieves a User object from the database based on their name.
+    - Raises a NotFound exception if the user is not found.
+    - Returns the User object if found.
+
+    to_url(self, user):
+    - Converts a User object back into a string representation of their name for use in URLs.
+
+2. FavoriteConverter:
+
+    to_python(self, value):
+    - Retrieves a Location object from the database based on its ID.
+    - Raises a NotFound exception if the favorite location is not found.
+    - Returns the Location object if found.
+
+    to_url(self, value):
+    - Converts a Location object into its ID for use in URLs.
+
+3. TrafficConverter:
+
+    to_python(self, value):
+    - Retrieves a TrafficData object from the database based on its ID.
+    - Raises a NotFound exception if the traffic data is not found.
+    - Returns the TrafficData object if found.
+
+    to_url(self, value):
+    - Converts a TrafficData object into its ID for use in URLs.
+
+4. WeatherConverter:
+
+    to_python(self, value):
+    - Retrieves a WeatherData object from the database based on its ID.
+    - Raises a NotFound exception if the weather data is not found.
+    - Returns the WeatherData object if found.
+
+    to_url(self, value):
+    - Converts a WeatherData object into its ID for use in URLs.
+
+5. LocationConverter:
+
+    to_python(self, value):
+    - Retrieves a Location object from the database based on its ID.
+    - Raises a NotFound exception if the location is not found.
+    - Returns the Location object if found.
+
+    to_url(self, value):
+    - Converts a Location object into its ID for use in URLs.
+
 
 ---
 
@@ -191,13 +252,13 @@ Write a short rationale of how URL converters are used, including your thoughts 
 :bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you used JSON schema validation</strong>
 </summary>
 <bloquote>
-Write a short description of your JSON schemas, including key decision making for choosing how to validate each field. 
+Write a short description of your JSON schemas, including key decision making for choosing how to validate each field.
 </bloquote>
 </details>
 
 ---
 
-:pencil2: *Write your text here*
+Each model class has a static json_schema that is used in POST and PUT validation. Each schema defines the required fields and their data types, such as strings for names and descriptions, and integers for identifiers like "locationId". Validation is done by calling the validate function from jsonschema that performs validation against a schema, and raises an exception if the validation fails.
 
 ---
 
@@ -214,7 +275,7 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+Cache is initialized but not used yet.
 
 ---
 
@@ -238,9 +299,9 @@ Explain your authentication scheme here. Describe the authentication requirement
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+||||
+||||
+||||
+||||
 
 
