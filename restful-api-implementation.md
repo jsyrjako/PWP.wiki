@@ -56,16 +56,12 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Location collection   |"/locations"  |                      |GET                   |NO          |
-|Location item         |"/location/<location:location>/"|Get a location|GET                   |YES          |
-|Location comment      |"/location/<location:location>/comments/"|Add a comment to a location|PUT                   |YES          |
+|Location collection   |"/locations/"  |List all locations / Create a new location|GET, POST                   |YES         |
+|Location item         |"/location/<location:location>/"|Get/update/delete a location|GET, PUT, DELETE                   |YES          |
 |Favourite collection  |"/user/<user:user>/favourites/"|List user's all favourite locations / Create a new favourite location|GET, POST                |YES          |
-|Favourite item        |"/user/<user:user>/favourite/<favourite:favourite>/"|Get user's certain favourite location / Update user's favourite location|GET, PUT, DELETE          |YES          |
-|Traffic collection    |              |                      |GET          |NO          |
-|Traffic item          |              |                      |GET          |NO          |
-|Traffic location      |              |                      |PUT          |NO          |
-|Weather collection    |              |                      |GET          |NO          |
-|Weather item          |              |                      |GET          |NO          |
+|Favourite item        |"/user/<user:user>/favourite/<favourite:favourite>/"|Get/update/delete user's favourite location|GET, PUT, DELETE          |YES          |
+|Weather collection    |"/weather/"   |Get all weather reports|GET          |YES          |
+|Weather item          |"/location/<location:location>/weather/"|Get a specific weather report for a location|GET          |YES          |
 
 ---
 
@@ -159,7 +155,40 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: *Write your text here*
+Addressability: every resource has a unique URI assigned to them (api.py), for example a location: /location/<location:location>/
+
+Uniform interface: HTTP methods used in the API are GET, PUT, POST and DELETE. 
+
+GET Method:
+- Used for retrieving resources.
+- In the LocationCollection resource, the get() method retrieves all locations or a subset of locations based on pagination parameters.
+- In the LocationItem resource, the get() method retrieves a specific location.
+- In the FavouriteCollection resource, the get() method retrieves all favorite locations for a user.
+- In the FavouriteItem resource, the get() method retrieves a specific favorite location for a user.
+- In the UserCollection resource, the get() method retrieves all users.
+- In the UserItem resource, the get() method retrieves a specific user.
+- In the WeatherCollection resource, the get() method retrieves all weather reports.
+- In the WeatherItem resource, the get() method retrieves the latest weather report for a specific location.
+
+POST Method:
+- Used for creating new resources.
+- In the LocationCollection resource, the post() method creates a new location.
+- In the FavouriteCollection resource, the post() method creates a new favorite location for a user.
+- In the UserCollection resource, the post() method creates a new user.
+
+PUT Method:
+- Used for updating existing resources.
+- In the LocationItem resource, the put() method updates a location by overwriting its entire resource.
+- In the FavouriteItem resource, the put() method updates a favorite location for a user by overwriting its entire resource.
+- In the UserItem resource, the put() method updates a user by overwriting its entire resource.
+
+DELETE Method:
+- Used for deleting existing resources.
+- In the LocationItem resource, the delete() method deletes a location.
+- In the FavouriteItem resource, the delete() method deletes a favorite location for a user.
+- In the UserItem resource, the delete() method deletes a user.
+
+Statelessness: the server does not maintain any session state between requests. Authentication is done by using API keys, allowing the server to authenticate requests without storing session data.
 
 ---
 
@@ -188,7 +217,7 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-The converters serve two main purposes: mapping between user-friendly representations and database objects, and handling data retrieval and validation.
+The converters serve two main purposes: mapping between user-friendly representations and database objects, and handling data retrieval and validation. Weather data does not use a converter, because the server handles the data retrieval from the external APIs.
 
 Here's a breakdown of what each converter does:
 
@@ -202,7 +231,7 @@ Here's a breakdown of what each converter does:
     to_url(self, user):
     - Converts a User object back into a string representation of their name for use in URLs.
 
-2. FavoriteConverter:
+2. FavouriteConverter:
 
     to_python(self, value):
     - Retrieves a Location object from the database based on its ID.
@@ -212,27 +241,7 @@ Here's a breakdown of what each converter does:
     to_url(self, value):
     - Converts a Location object into its ID for use in URLs.
 
-3. TrafficConverter:
-
-    to_python(self, value):
-    - Retrieves a TrafficData object from the database based on its ID.
-    - Raises a NotFound exception if the traffic data is not found.
-    - Returns the TrafficData object if found.
-
-    to_url(self, value):
-    - Converts a TrafficData object into its ID for use in URLs.
-
-4. WeatherConverter:
-
-    to_python(self, value):
-    - Retrieves a WeatherData object from the database based on its ID.
-    - Raises a NotFound exception if the weather data is not found.
-    - Returns the WeatherData object if found.
-
-    to_url(self, value):
-    - Converts a WeatherData object into its ID for use in URLs.
-
-5. LocationConverter:
+3. LocationConverter:
 
     to_python(self, value):
     - Retrieves a Location object from the database based on its ID.
@@ -241,6 +250,7 @@ Here's a breakdown of what each converter does:
 
     to_url(self, value):
     - Converts a Location object into its ID for use in URLs.
+
 
 
 ---
@@ -275,7 +285,7 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-Cache is initialized but not used yet.
+Each model has collection and item resource and all of them have GET method. User Collection and Item, its not cached because it is dynamic and change constantly. Weather Collection and Item, its not cached, because the weather data is constantly fetched and updating. Location Item it self doesn't use cache but Collection uses cache, because the location data such as names and coordinates of places, are relatively static, for cache clear it uses manual clearing in post, put and delete operations. Favourite Item it self doesn't use cache but Collection uses cache, because the favourite data such as titles and descriptions are relatively static, for cache clear it uses manual clearing in post, put and delete operations. Both location and favourite are cached for one week, because the data changes relatively slow if at all. 
 
 ---
 
@@ -294,14 +304,22 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 :pencil2: *Write your text here*
 
+Authentication is done by using API keys. Each user has a unique API key that is used to authenticate requests. The API key is passed as a header in the request.
+
+The API key is used to identify the user and to authorize access to the API. The API key is required for certain requests to the API. PUT and DELETE requests require the request to include authorization, if the data is "critical". Admin authorization is required for handling user objects.
+
+It is possible to create multiple API keys for a single user. Distribution of API keys is not currently implemented, but it could be done by creating a user interface for users to create and manage their API keys.
+
+There are few API keys that are inserted to the database manually for testing purposes. One of the keys is admin key that has access to all resources and other keys are for different users.
+
 ---
 
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-||||
-||||
-||||
-||||
+|Api implementation and documentation|Joona Syrjäkoski|21h|
+|Api implementation and documentation|Janne Yrjänäinen|42h|
+|Api implementation and documentation|Joonas Ojanen|42h|
+|Api implementation and documentation|Lasse Rapo|42h|
 
 
