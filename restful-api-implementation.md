@@ -57,11 +57,11 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
 |:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
 |Location collection   |"/locations/"  |List all locations / Create a new location|GET, POST                   |YES         |
-|Location item         |"/location/<location>/"|Get/update/delete a location|GET, PUT, DELETE                   |YES          |
-|Favourite collection  |"/user/<user>/favourites/"|List user's all favourite locations / Create a new favourite location|GET, POST                |YES          |
-|Favourite item        |"/user/<user>/favourite/<favourite>/"|Get/update/delete user's favourite location|GET, PUT, DELETE          |YES          |
+|Location item         |"/location/\<location\>/"|Get/update/delete a location|GET, PUT, DELETE                   |YES          |
+|Favourite collection  |"/user/\<user\>/favourites/"|List user's all favourite locations / Create a new favourite location|GET, POST                |YES          |
+|Favourite item        |"/user/\<user\>/favourite/\<favourite\>/"|Get/update/delete user's favourite location|GET, PUT, DELETE          |YES          |
 |Weather collection    |"/weather/"   |Get all weather reports|GET          |YES          |
-|Weather item          |"/location/<location>/weather/"|Get a specific weather report for a location|GET          |YES          |
+|Weather item          |"/location/\<location\>/weather/"|Get a specific weather report for a location|GET          |YES          |
 
 ---
 
