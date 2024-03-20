@@ -185,7 +185,7 @@ For all resources you must cover:
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|Api documentation and hypermedia implementation|Joona Syrjäkoski|30h|
+|Api documentation and hypermedia implementation|Janne Yrjänäinen|30h|
+|Api documentation and hypermedia implementation|Joonas Ojanen|30h|
+|Api documentation and hypermedia implementation|Lasse Rapo|-7h|
