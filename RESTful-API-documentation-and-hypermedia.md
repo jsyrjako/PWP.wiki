@@ -61,7 +61,7 @@ Include a state diagram of your application, with all the application states. Ea
 
 ---
 
-:pencil2: *Draw here your state machine diagram*
+![State diagram](./pictures/state_diagram.png)
 
 ---
 ## Hypermedia implementation 
@@ -123,6 +123,8 @@ In this section it is your responsibility that your API handles requests correct
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on  the main errors you have solved thanks to the functional tests.*
 
+Our functional tests have been useful in finding some errors in our project. Some of our endpoints were not working as intended or they were incorrect. We have also found some errors in our database queries that have been fixed. There were also some errors in our hypermedia implementation that caused some of our endpoints to not work as intended.
+
 ---
 ## Justification on Hypermedia Implementation
 
@@ -140,6 +142,21 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 :pencil2: <em>Write your text here </em>
 
+The chosen media type for this API is MASON(+JSON) as defined in bikinghub/constants.py. The reason for choosing Mason as the media type is because it is a hypermedia type that provides a simple way to convey hypermedia controls, such as links and CRUD operations, to the client. This makes it easier for clients to interact with the API without having to have prior knowledge about the API's structure.
+
+Our API's custom link relations:
+
+|Custom link relation|Description|
+|---|---|
+|USER_PROFILE = "/bikinghub/profiles/user/"|Points to a resource that represents the profile of a user in the application|
+|LOCATION_PROFILE = "/bikinghub/profiles/location/"|Points to a resource that represents a location in the application|
+|WEATHER_PROFILE = "/bikinghub/profiles/weather/"|Points to a resource that represents the weather conditions at a specific location in the application|
+|FAVORITE_PROFILE = "/bikinghub/profiles/favorite/"|Points to a resource that represents a user's favourite locations in the application|
+|ERROR_PROFILE = "/bikinghub/profiles/error/"|Points to a resource that represents an error in the application
+
+These link relations were needed because they represent specific resources or actions that are unique to this API, and there are no suitable relations in the IANA standard that could accurately represent these resources or actions.
+
+Connectedness is achieved in our API by including hypermedia controls in each resource representation. These controls are used to provide client with information about possible state transitions, which include URIs and methods to manipulate the current resource or to navigate to related resources. This allows the client to interact with the API in a self-descriptive manner, without having to have prior knowledge about the API's structure.
 
 ---
 
@@ -177,8 +194,9 @@ For all resources you must cover:
 ---
 
 
-:pencil2: <em>Put the link to your API documentation here</em>
+http://localhost:5000/apidocs
 
+YAML documentation files for different resources/methods can be found inside the docs folder.
 
 ---
 
@@ -188,4 +206,4 @@ For all resources you must cover:
 |Api documentation and hypermedia implementation|Joona Syrjäkoski|30h|
 |Api documentation and hypermedia implementation|Janne Yrjänäinen|30h|
 |Api documentation and hypermedia implementation|Joonas Ojanen|30h|
-|Api documentation and hypermedia implementation|Lasse Rapo|-7h|
+|Api documentation and hypermedia implementation|Lasse Rapo|30h|
