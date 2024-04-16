@@ -59,7 +59,20 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-:pencil2: *Write here your application description*
+The main goal of the application is to provide a platform where people can access relevant weather information from different locations.
+Users can also quickly check weather information about their favourite locations and add new favourites to different locations for easy access.
+
+The RESTful API of the BikingHub application provides several functionalities:
+
+1. **User Management**: The API allows for the creation, retrieval, and management of user profiles. This is handled by the `UserCollection` and `UserItem` resources in [`bikinghub/resources/user.py`](https://github.com/jsyrjako/PWP/blob/main/bikinghub/resources/user.py).
+
+2. **Location Management**: Users can add and retrieve locations. This is managed by the `LocationCollection` and `LocationItem` resources in [`bikinghub/resources/location.py`](https://github.com/jsyrjako/PWP/blob/main/bikinghub/resources/location.py).
+
+3. **Favourites Management**: Users can mark certain locations as favourites. This is handled by the `FavouriteCollection` and `FavouriteItem` resources in [`bikinghub/resources/favourite.py`](https://github.com/jsyrjako/PWP/blob/main/bikinghub/resources/favourite.py).
+
+4. **Weather Information**: The API provides weather information for different locations. This is managed by the `WeatherCollection` and `WeatherItem` resources in [`bikinghub/resources/weather.py`](https://github.com/jsyrjako/PWP/blob/main/bikinghub/resources/weather.py).
+
+The API also provides a login endpoint for user authentication, as seen in [`bikinghub/apy.py`](https://github.com/jsyrjako/PWP/blob/main/bikinghub/api.py). The API is documented using the OpenAPI specification in [`bikinghub/docs`](https://github.com/jsyrjako/PWP/tree/main/bikinghub/docs).
 
 ---
 
@@ -78,9 +91,7 @@ Provide a use case diagram of your application. For each case, specify which is 
 </details>
 
 ---
-
-
-:pencil2: *Draw your diagram here including a discussion of use cases*
+![Functional requirements](./pictures/functional_requirements.PNG)
 
 ---
 
@@ -122,6 +133,7 @@ Draw the screen workflow of your client (which are the possible screens that you
 ---
 
 :pencil2: *Add your diagrams here*
+![Screen Workflow](./pictures/Screen_Wokflow.png)
 
 ## Client implementation
 
@@ -178,7 +190,7 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-:pencil2: *Write your description here*
+Our auxiliary service is a Text-to-Speech (TTS) service that converts weather information into speech. The service interacts with the BikingHub API to retrieve weather information for a given location and then converts this information into speech. The service can be used by the client application to provide an audio version of the weather information, which can be useful for visually impaired users or for users who prefer audio content.
 
 ---
 
@@ -239,8 +251,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+| Client implementation|Joona Syrjäkoski|40h|
+| Client implementation|Janne Yrjänäinen|40h|
+| Client implementation|Joonas Ojanen|40h|
+| Client implementation|Lasse Rapo|40h|
