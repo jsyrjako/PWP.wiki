@@ -112,7 +112,39 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
+![GUI layout1](./pictures/image1.png)
+
+![GUI layout2](./pictures/image2.png)
+
+![GUI layout3](./pictures/image3.png)
+
+![GUI layout4](./pictures/image4.png)
+
+![GUI layout5](./pictures/image5.png)
+
+![GUI layout6](./pictures/image6.png)
+
+![GUI layout7](./pictures/image7.png)
+
+![GUI layout8](./pictures/image8.png)
+
+![GUI layout9](./pictures/image9.png)
+
+![GUI layout10](./pictures/image10.png)
+
+![GUI layout11](./pictures/image11.png)
+
+![GUI layout12](./pictures/image12.png)
+
+![GUI layout13](./pictures/image13.png)
+
+![GUI layout14](./pictures/image14.png)
+
+![GUI layout15](./pictures/image15.png)
+
+![GUI layout16](./pictures/image16.png)
+
+![GUI layout17](./pictures/image17.png)
 
 ---
 
@@ -132,7 +164,6 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Add your diagrams here*
 ![Screen Workflow](./pictures/Screen_Wokflow.png)
 
 ## Client implementation
@@ -182,7 +213,7 @@ Draw the screen workflow of your client (which are the possible screens that you
 </summary>
 
 <bloquote>
-You must provide a description of the service. You must clarify which are the goals of the service and how it interacts with your API (and possibly the client). The service can be autonomous entity that does some automated work on the API (data cleaning, calculating composites etc.), or it can be commanded from the client interface to perform heavier tasks that would clog the API server itself (statistics generation, recommendation algorithms etc.). 
+You must provide a description of the service. You must clarify which are the goals of the service and how it interacts with your API (and possibly the client). The service can be autonomous entity that does some automated work on the API (data cleaning, calculating composites etc.), or it can be commanded from the client interface to perform heavier tasks that would clog the API server itself (statistics generation, recommendation algorithms etc.).
 
 </bloquote>
 
@@ -191,6 +222,9 @@ You must provide a description of the service. You must clarify which are the go
 ---
 
 Our auxiliary service is a Text-to-Speech (TTS) service that converts weather information into speech. The service interacts with the BikingHub API to retrieve weather information for a given location and then converts this information into speech. The service can be used by the client application to provide an audio version of the weather information, which can be useful for visually impaired users or for users who prefer audio content.
+The auxiliary service also supports requests to convert user's text to speech.
+
+The speech generation is a heavy task that could clog the API server itself, especially with longer texts. Therefore, the auxiliary service is used to offload this task from the API server.
 
 ---
 
@@ -211,6 +245,22 @@ Provide a diagram that shows how the service communicates with other parts in th
 ---
 
 :pencil2: *Put your diagram here*
+
+![Auxiliary Service Communication](./pictures/aux_service_graph.png)
+
+1. User can request the auxiliary service through client.
+
+2. The client application can send a request to the auxiliary service to convert weather information into speech.
+
+3. The auxiliary service then sends a request to the BikingHub API to retrieve the weather information.
+
+4. Once the weather information is received, the auxiliary service converts it into speech.
+
+5. Auxiliary service sends the link to download the audio file to the client application.
+
+6. The client application can plays the audio file to the user.
+
+All communication between the client application and the auxiliary service is done through HTTP requests.
 
 ---
 ## Auxiliary service implementation
@@ -251,7 +301,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-| Client implementation|Joona Syrjäkoski|40h|
-| Client implementation|Janne Yrjänäinen|40h|
-| Client implementation|Joonas Ojanen|40h|
-| Client implementation|Lasse Rapo|40h|
+| Client implementation|Joona Syrjäkoski|54h|
+| Client implementation|Janne Yrjänäinen|54h|
+| Client implementation|Joonas Ojanen|54h|
+| Client implementation|Lasse Rapo|54h|
