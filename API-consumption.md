@@ -112,39 +112,7 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-![GUI layout1](./pictures/image1.png)
-
-![GUI layout2](./pictures/image2.png)
-
-![GUI layout3](./pictures/image3.png)
-
-![GUI layout4](./pictures/image4.png)
-
-![GUI layout5](./pictures/image5.png)
-
-![GUI layout6](./pictures/image6.png)
-
-![GUI layout7](./pictures/image7.png)
-
-![GUI layout8](./pictures/image8.png)
-
-![GUI layout9](./pictures/image9.png)
-
-![GUI layout10](./pictures/image10.png)
-
-![GUI layout11](./pictures/image11.png)
-
-![GUI layout12](./pictures/image12.png)
-
-![GUI layout13](./pictures/image13.png)
-
-![GUI layout14](./pictures/image14.png)
-
-![GUI layout15](./pictures/image15.png)
-
-![GUI layout16](./pictures/image16.png)
-
-![GUI layout17](./pictures/image17.png)
+![Screen Workflow](./pictures/Client_Layout_Sketch.jpg)
 
 ---
 
@@ -197,7 +165,39 @@ Draw the screen workflow of your client (which are the possible screens that you
 
 ---
 
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
+![GUI layout1](./pictures/image1.png)
+
+![GUI layout2](./pictures/image2.png)
+
+![GUI layout3](./pictures/image3.png)
+
+![GUI layout4](./pictures/image4.png)
+
+![GUI layout5](./pictures/image5.png)
+
+![GUI layout6](./pictures/image6.png)
+
+![GUI layout7](./pictures/image7.png)
+
+![GUI layout8](./pictures/image8.png)
+
+![GUI layout9](./pictures/image9.png)
+
+![GUI layout10](./pictures/image10.png)
+
+![GUI layout11](./pictures/image11.png)
+
+![GUI layout12](./pictures/image12.png)
+
+![GUI layout13](./pictures/image13.png)
+
+![GUI layout14](./pictures/image14.png)
+
+![GUI layout15](./pictures/image15.png)
+
+![GUI layout16](./pictures/image16.png)
+
+![GUI layout17](./pictures/image17.png)
 
 ---
 
