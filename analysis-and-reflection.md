@@ -54,8 +54,6 @@ Explain how you would improve your RESTful API and your client application. Try 
 
 ---
 
-:pencil2: _Write here your text_
-
 Thing we could improve in the future are:
 
 - GUI: We could create a more user-friendly GUI for the client application and could add more features to the GUI, such as a search bar, a filter for the data, and a way to sort the data. We could also add a way to visualize the weather and other data in a graph or a chart. This would make it easier for the user to understand the data and make better decisions based on it.
@@ -81,8 +79,6 @@ Discuss in this section the things that you would have done differently if you s
 
 ---
 
-:pencil2: _Write here your text_
-
 Things we would have done differently if we were starting from scratch:
 
 - We could spend a little more time planning the project and better design the features the app offers.
@@ -105,8 +101,6 @@ Comment where you encountered the main difficulties while doing your project wor
 </details>
 
 ---
-
-:pencil2: _Write here your text_
 
 The main difficulties we encountered while doing the project work were:
 
@@ -131,8 +125,6 @@ Make sincere comments about the course. How this course could be improved? What 
 </details>
 
 ---
-
-## :pencil2: _Write here your text_
 
 The course was very interesting and we liked the project-based approach, because we think it is the best way to learn what is covered in the course and it also teaches teamwork skills which are relevant for our working life. We feel that the course timetable is appropriate for the workload of the course and that the individual assignments in the course support learning and project work well.
 
